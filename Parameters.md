@@ -1,8 +1,6 @@
-PARAMETERS
-
 ### Parameter
 
-class Parameter
+The `Parameter` class is a low-level container for time varying data, which also includes scaling factors that can be used in calibration. Its attributes include:
 
 	self.t = t                              # Time data.
 	self.y = y                              # Value data.
@@ -15,7 +13,7 @@ That is, a parameter object is instantiated for every parameter in the cascade, 
 	insertValuePair(t, y, pop_label)
 	removeValueAt(t, pop_label)
 
-These functions are fairly self-explanatory, but note that insertion is performed by appending which means that the values may be out of order. Note that insertion and removal takes place with the specification of a population label which means that in theory the user may not be accessing the underlying odicts by key directly?
+These functions are fairly self-explanatory, but note that insertion is performed by appending which means that the values may be out of order. 
 
 	interpolate(tvec , pop_label , extrapolate_nan )
 
@@ -27,7 +25,7 @@ The y-factor provides a mechanism to multiplicatively scale the data values with
 
 #### Potential simplifications
 
-- The databook format suggests we could have a single time array and store NaNs for missing values? Then the size would be guaranteed. In fact, we could then use a matrix instead of an odict to store the parameters. But hesitant to decouple the populations too strongly, could be hard to keep track of which populations the data correspond to in the absence of the project object. Perhaps the ParameterSet should be the one storing the populations? Depends on the split in responsibilities across the two classes
+- The databook format suggests we could have a single time array and store NaNs for missing values? Then the size would be guaranteed. In fact, we could then use a matrix instead of an `odict` to store the parameters. But it could be inconvenient to decouple the populations too strongly, as it could become hard to keep track of which populations the data correspond to in the absence of the project `object`. Perhaps the `ParameterSet` should be the one storing the populations? Depends on the split in responsibilities across the two classes
 
 ### ParameterSet
 
@@ -39,7 +37,9 @@ The y-factor provides a mechanism to multiplicatively scale the data values with
 
 	getPar(self, label) - returns cascade parameter or characteristic 
 
-Methods
+Note that while 'Parameters' in the cascade Excel file are used to refer specifically to the quantities defined in the 'Parameters' sheet, the `Parameter` object is used to store 'Parameters', 'Characteristics' _and_ 'Transfers'.
+
+##### Methods
 	
 	makePars
 
@@ -56,7 +56,7 @@ _Warning - because `inflate()` uses `interpolate()` the inflated values include 
 
 	extractEntryPoints(proj_settings)
 
-This function returns an array of Y-factors associated with every characteristic that is marked as an entry point for a compartment. The return value is `(init_compartments,charac_labels)` where `charac_labels` is a tuple with both the characteristic ID _and_ the population ID.  
+This function returns an array of Y-factors associated with every characteristic that is marked as an entry point for a compartment. The return value is `(init_compartments,charac_labels)` where `charac_labels` is a tuple with both the characteristic ID _and_ the population ID. 
 
 	update(self, par_vec, par_pop_labels,isYFactor)
 
@@ -66,8 +66,8 @@ Saving and loading methods exist that operate on CSV files
 
 #### Potential simplifications
 
-`extractEntryPoints` looks like it should be implemented at the project level? Or just be a standalone function?
-- Uneasy about operator overloading for << and +
+- `extractEntryPoints` looks like it could be implemented at the `Project` level? Or perhaps just a standalone function?
+- Operator overloading for `<<` and `+` is potentially confusing
 
 ### Connection to `model.py`
 
