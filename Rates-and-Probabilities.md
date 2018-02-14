@@ -83,7 +83,25 @@ Month | People remaining | Number of people who transitioned
 11    | 7791+2209 new    | 2209
 12    | 7791+2209 new    | 2209
 
-However, this means that 26508 have left the compartment - although this is 265% of the initial compartment size, note that it is only 0.73 of all the people who were ever in this compartment at some point in the year. The flow rate of 9500/10000 naively giving a probability of 0.95 does not account for the fact that some people were able to both enter the compartment and leave the compartment within the same year. Similarly, the effective probability being 0.73 rather than 0.95 reflects the fact that people who entered the compartment late in the year are less likely to have left it that same year. 
+However, this means that 26508 have left the compartment - although this is 265% of the initial compartment size, note that it is only 0.73 of all the people who were ever in this compartment at some point in the year. The flow rate of 9500/10000 naively giving a probability of 0.95 does not account for the fact that some people were able to both enter the compartment and leave the compartment within the same year. Similarly, the effective probability being 0.73 rather than 0.95 reflects the fact that people who entered the compartment late in the year are less likely to have left it that same year. Alternatively, if 0.95 of the population flowed out every month, then the net annual flow would be 25183 for the people who arrived during the year, plus another 9500 for the initial contents of the compartment. And we would have
+
+Month | People remaining | Number of people who transitioned
+---   | ---              | ---
+0     |         10000    |    0
+1     | 500+2209 new | 9500
+2     | 135+2209 new | 2574
+3     | 117+2209 new | 2227
+4     | 116+2209 new | 2210
+5     | 116+2209 new | 2209
+6     | 116+2209 new | 2209
+7     | 116+2209 new | 2209
+8     | 116+2209 new | 2209
+9     | 116+2209 new | 2209
+10    | 116+2209 new | 2209
+11    | 116+2209 new | 2209
+12    | 116+2209 new | 2209
+
+for a total outflow of 34183.
 
 ### Does this depend on the units provided by the user?
 
@@ -94,82 +112,3 @@ Currently, in OptimaTB, if a fraction of people is provided, it is assumed to co
 An example of a parameter that may be provided as a fraction is the death rate or diagnosis rate - for an individual person, the probability that something happens to them. A parameter that may be provided as an absolute number is the number of notified cases. 
 
 _(Check with Kedz) - It appears that parameters linked to transition tags, or dependent parameters used to compute a transition tag, are usually specified as a fraction, while parameters used solely as outputs are usually specified as numbers. This makes sense, because for every observed number of people there is a corresponding unknown underlying rate that governs the dynamics. The exception would be program-related transitions where a fixed number of people need to be moved - in this case, they are moved uniformly over the course of the year._
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
- 
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
-  
-  
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
-
-
-
-
-
-
-
