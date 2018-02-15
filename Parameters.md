@@ -60,7 +60,7 @@ This function returns an array of Y-factors associated with every characteristic
 
 	update(self, par_vec, par_pop_labels,isYFactor)
 
-This changes the Y-value or Y-factor for a parameter based on `par_pop_labels` which is an array of label-population tuples (lookup is via `getPar`). 
+This changes the Y-value or Y-factor for a parameter based on `par_pop_labels` which is an array of label-population tuples (lookup is via `getPar`). This method is called when perform automatic calibration (via `performAutoFit()`).
 
 Saving and loading methods exist that operate on CSV files
 

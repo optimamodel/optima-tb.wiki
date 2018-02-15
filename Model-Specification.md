@@ -1,6 +1,6 @@
 This page provides a more comprehensive overview of how the model is quantitatively constructed and functions
 
-### Simulation dynamics
+### Model specification
 
 Following on from the [contextual overview](Context.md), an OptimaTB model essentially consists of a graph of compartments with transitions between them. For ease of construction, these compartments are specified by the user as 'cascade' compartments corresponding to disease states, and 'populations' specifying the groups of people for which each cascade should be replicated. Thus, the system of ODEs that is simulated contains compartments corresponding to one copy of the cascade for each population. For example, if the cascade had 3 states `Susceptible->Infected->Recovered` and there were three populations `15-64,65+,Prisoners` then there would be 9 ODE compartments
 
@@ -74,6 +74,8 @@ Finally, one complication is what happens when the initial year of the simulatio
 
 1. Standard interpolation is used for times that are within the range provided by the user e.g. data points for 2010, 2012, 2013, and initial simulation year of 2011. However, extrapolation simply uses the closest value, with zero gradient. So for example, starting the simulation in 2001 or 2009 would use the value for 2010 as the initial condition. This can be problematic if there is a large discrepancy between the nearest data point and the initial year of the simulation
 2. The interpolation is performed independently for each population. In regard to the set decomposition used to map the user-provided population sizes to the populations in the simulation, even if the data provides a valid decomposition for the years entered by the user, it is possible that the interpolated values do not satisfy required constraints. For example, a valid decomposition may be possible in 2010 and 2012, but the interpolated values in 2011 fail. This can cause initialization failures that vary with the start year of the simulation and _not_ with the data. 
+
+_Note - there are suggestions in code comments that a compartment that is not marked as an entry point is allowed, but is assumed to start with zero population_
 
 ### Transitions and Parameters
 
