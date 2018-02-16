@@ -43,7 +43,7 @@ Recall that a population contains a copy of the entire cascade, so when we say t
 To control this disaggregation process, the target parameters are further classified into 'treatment groups'. Transitions are considered to be mutually exclusive within the same treatment group. For example,
 
 Impact parameter | Function | Impact group
---- | --- | 
+--- | --- | ---
 `lteyes_rate ` | `lat_ident` | `a`
 `lteno_rate  ` | `lat_ident*(1-adher)` | `b`
 `ltesuc_rate ` | `lat_ident*(1-(1-effic)^(12.0/dur))` | `c`
