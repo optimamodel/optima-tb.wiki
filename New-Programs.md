@@ -1,6 +1,6 @@
 ## New programs system
 
-As discussed in the [integration overview][New-Integration], the transition rates supplied by the `Link` objects are governed by the values stored in `Parameter` objects. The role of the Programs module is to provide a function that computes parameter values as a function of spending. Thus, the inputs to the Programs module are spending amounts, and the outputs are parameter values that can be used to overwrite the original values during integration. 
+As discussed in the [integration overview](New-Integration), the transition rates supplied by the `Link` objects are governed by the values stored in `Parameter` objects. The role of the Programs module is to provide a function that computes parameter values as a function of spending. Thus, the inputs to the Programs module are spending amounts, and the outputs are parameter values that can be used to overwrite the original values during integration. 
 
 ### Programs
 
