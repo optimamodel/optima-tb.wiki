@@ -97,7 +97,7 @@ The implication of this is that coverages do not overlap within a compartment, a
 - Have a numerical coverage value equal to the number of people reached by the parameter (and have the parameter belong to its own impact group)
 - Not have any other programs reaching the same parameter (or else the coverages will be rescaled)
 
-### Stage4
+### Stage 4 - Value aggregation
 
 [[graphics/Programs-Stage4.png]]
 
