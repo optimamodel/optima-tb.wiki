@@ -168,6 +168,15 @@ The impact is stored on a program label/parameter label key (i.e. without refere
 	self.prog_vals[prog.label]['impact'][par_label] = prog.getImpact(cov, impact_label=par_label, parser=self.parser, years=years, budget_is_coverage=True)
 
 
+### Spending calculation
 
 
+### Program definition
+
+Two level process
+
+- Cascade defines a program template in terms of attributes and parameters reached. Example might be 'Strain diagnosis program'
+- Databook defines actual programs as instances of program templates, reaching particular populations and with independently set parameter values and unit costs. Examples might be 'Enhanced Mass Screening at PHC facilities' and 'Mass Screening/Outreach in High Risk Areas' (both instances of strain diagnosis programs)
+
+The `prog_label` refers to the databook label e.g. 'Enhanced Mass Screening at PHC facilities' has `ENH-MS-PHC`. The program type refers to the cascade code label e.g. 'Strain Diag Program' is `pt_str_diag`. The link between the two is made in the Databook program details section where the program full name is matched with a template full name. 
 
