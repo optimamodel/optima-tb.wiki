@@ -161,9 +161,9 @@ Thus, to summarize the implementation of the programs workflow
 
 - Stage 1 is implemented in `ModelProgramSet.update_cache()`
 - Stage 2 is implemented in `ModelProgram.get_contribution()`
-- Stages 3 and 4 are implemented in `ModelProgram.compute_pars()`
+- Stages 3 and 4 are implemented in `ModelProgramSet.compute_pars()`
 
-The structure of these methods is desiged to facilitate reconciliation as well - the reconciliation script updates the program attributes, then calls `ModelProgramSet.update_cache()` and `ModelProgram.compute_pars()`, and finally compares the returned parameter values with the target parset values.
+The structure of these methods is desiged to facilitate reconciliation as well - the reconciliation script updates the program attributes, then calls `ModelProgramSet.update_cache()` and `ModelProgramSet.compute_pars()`, and finally compares the returned parameter values with the target parset values.
 
 ## Future development
 
