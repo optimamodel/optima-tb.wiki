@@ -1,6 +1,6 @@
 ## Integration
 
-Integration in the new `model.py` follows the same general processes as before, but introduces a suite of objects to help simplify the workflow and facilitate handling references across objects. 
+Integration in the `model.py` follows the same general processes as previously, but introduces a suite of objects to help simplify the workflow and facilitate handling references across objects. 
 
 First, there are four types of fundamental building blocks for the model. Each of these is implemented as a class. Where applicable, member variables store references to other objects - these are Python variables passed by reference, and can thus be interacted with directly.
 
