@@ -38,7 +38,6 @@ A link represents one of the transitions specified in the 'Transitions' sheet of
 - The `source` attribute is an instance of a `Compartment` object, corresponding to the source compartment
 - The `dest` attribute is an instance of a `Compartment` object, corresponding to the destination compartment
 - The `parameter` attribute is an instance of a `Parameter` object, corresponding to the `Parameter` supplying values for the link
-- The `target_flow` variable stores the calculated flow rate before any constraints to prevent negative compartment sizes. The `target_flow` differs from the Link's `Parameter` value in that the `target_flow` is always in units of number of people. If a `Parameter` has units of `fraction`, then the conversion into number of people depends on the source compartment's size. If there are multiple links deriving from the same `Parameter`, then even though they all start with the same fraction value from the `Parameter`, their `target_flow` values will be different because their source popsizes are different, even before they are constrained to prevent negative compartment sizes. 
 - The `is_transfer` flag identifies whether the `source` and `dest` compartments belong to different populations. If a `Link` represents a transfer, then some additional rescaling is performed when the link values are computed. 
 
 ### Characteristic
