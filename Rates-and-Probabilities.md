@@ -46,20 +46,20 @@ Flow | Prob   | Prob per month | Flow per month | Probabilistic flow
 The reason this occurs is because the probability is computed for an individual, and thus the number of people leaving in any given month is proportionate to the number of people in the compartment. So the probabilistic flow here only applies to the first month, when there are 10000 people in the compartment. For example
 
 Month | People remaining | Number of people who transitioned
----|---|---
-     0 | 10000 | 			0
-     1 |  7791 |         2209
-     2 |  6070 |         1721
-     3 |  4729 |         1341
-     4 |  3684 |         1045
-     5 |  2871 |          814
-     6 |  2236 |          634
-     7 |  1742 |          494
-     8 |  1358 |          385
-     9 |  1058 |          300
-    10 |   824 |          234
-    11 |   642 |          182
-    12 |   500 |          142
+---   | ---              | ---
+0     | 10000            | 0
+1     | 7791             | 2209
+2     | 6070             | 1721
+3     | 4729             | 1341
+4     | 3684             | 1045
+5     | 2871             | 814
+6     | 2236             | 634
+7     | 1742             | 494
+8     | 1358             | 385
+9     | 1058             | 300
+10    | 824              | 234
+11    | 642              | 182
+12    | 500              | 142
 
 Similarly, notice that a constant flow rate would correspond to an increasing probability of transitioning per person for each person remaining in the compartment. Both formulations are valid, but are suitable for different purposes. For example, consider the case where the compartments correspond to age (e.g. 20 years old and 21 years old) and the population's age is uniformly distributed. Then, we would expect the same number of people to transition from 20 to 21 years old each month, and in the last month, we know that anyone who has not already transitioned is guaranteed to transition. So in this case, the flow is uniformly distributed over the course of the year but the probability of transitioning is not. Similarly, suppose that we had a program for treatment that would move 500 people every month from the Infected compartment to the Recovered compartment. Again, this would correspond to a variable probability over the course of the year as the compartment empties, because the probability of a person being one of the 500 people each month increases as the compartment gets smaller. But if the disease had a fixed probability of resolving itself, then this would remain constant over the course of the year, so fewer people would have their diseases resolve as the compartment became smaller. 
 
