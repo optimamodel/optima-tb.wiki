@@ -14,4 +14,3 @@ Additional documentation includes
 
 - [Troubleshooting](Troubleshooting) provides a place to document common issues
 - [Rates-and-Probabilities](Rates-and-Probabilities) provides an overview of how fractions and rates may need scaling in OptimaTB as the simulation timestep is changed
-
